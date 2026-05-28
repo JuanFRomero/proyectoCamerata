@@ -5,17 +5,45 @@ if (carousel) {
   const dots = carousel.querySelectorAll('[data-carousel-dot]');
   const prevButton = carousel.querySelector('[data-carousel-prev]');
   const nextButton = carousel.querySelector('[data-carousel-next]');
+  const positionClasses = [
+    'is-active',
+    'is-prev',
+    'is-next',
+    'is-prev-far',
+    'is-next-far',
+    'is-hidden-left',
+    'is-hidden-right',
+  ];
   let activeIndex = 0;
   let autoplay = window.setInterval(showNextSlide, 5000);
 
+  function getPositionClass(index) {
+    const nextDistance = (index - activeIndex + slides.length) % slides.length;
+
+    if (nextDistance === 0) return 'is-active';
+    if (nextDistance === 1) return 'is-next';
+    if (nextDistance === 2) return 'is-next-far';
+    if (nextDistance <= Math.floor(slides.length / 2)) return 'is-hidden-right';
+    if (nextDistance === slides.length - 1) return 'is-prev';
+    if (nextDistance === slides.length - 2) return 'is-prev-far';
+
+    return 'is-hidden-left';
+  }
+
+  function updateCarousel() {
+    slides.forEach((slide, index) => {
+      slide.classList.remove(...positionClasses);
+      slide.classList.add(getPositionClass(index));
+    });
+
+    dots.forEach((dot, index) => {
+      dot.classList.toggle('is-active', index === activeIndex);
+    });
+  }
+
   function showSlide(index) {
-    slides[activeIndex].classList.remove('is-active');
-    dots[activeIndex].classList.remove('is-active');
-
     activeIndex = (index + slides.length) % slides.length;
-
-    slides[activeIndex].classList.add('is-active');
-    dots[activeIndex].classList.add('is-active');
+    updateCarousel();
   }
 
   function showNextSlide() {
@@ -43,4 +71,13 @@ if (carousel) {
       resetAutoplay();
     });
   });
+
+  slides.forEach((slide, index) => {
+    slide.addEventListener('click', () => {
+      showSlide(index);
+      resetAutoplay();
+    });
+  });
+
+  updateCarousel();
 }

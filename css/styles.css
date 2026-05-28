@@ -112,75 +112,181 @@ a {
 .hero {
   display: grid;
   place-items: center;
-  padding: 48px 16px;
-  background: var(--color-background);
+  padding: 96px 16px 112px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, rgba(95, 95, 95, 0.22), rgba(17, 17, 17, 0) 48%),
+    var(--color-background);
 }
 
 .carousel-wrapper {
   position: relative;
-  width: min(1120px, 100%);
-  min-height: 520px;
-  overflow: hidden;
-  background: var(--color-primary-dark);
-  border-radius: 8px;
-  box-shadow: 1px 2px 34px 18px rgba(255, 255, 255, 0.37),
-    0 24px 80px rgba(0, 0, 0, 0.62);
+  width: min(1360px, 100%);
+  min-height: 620px;
+  overflow: visible;
 }
 
 .carousel-wrapper::before {
   position: absolute;
-  z-index: 4;
-  inset: 0;
+  z-index: 0;
+  inset: 90px 12% 70px;
   content: "";
   pointer-events: none;
-  filter: blur(16px);
+  background: radial-gradient(ellipse at center, rgba(242, 242, 242, 0.26), rgba(242, 242, 242, 0.08) 42%, rgba(17, 17, 17, 0) 70%);
+  filter: blur(36px);
 }
 
 .carousel {
   position: relative;
-  min-height: 520px;
+  z-index: 1;
+  min-height: 620px;
+  overflow: visible;
+  perspective: 1200px;
 }
 
 .carousel-track {
   position: absolute;
   inset: 0;
+  transform-style: preserve-3d;
 }
 
 .carousel-slide {
+  --offset: 0px;
+  --rotate: 0deg;
+  --scale: 0.5;
   position: absolute;
-  inset: 0;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: min(660px, 62vw);
+  height: 390px;
+  border-radius: 8px;
   opacity: 0;
-  transition: opacity 700ms ease;
+  filter: brightness(0.48) saturate(0.78);
+  pointer-events: none;
+  transform: translate(calc(-50% + var(--offset)), -50%) scale(var(--scale)) rotateY(var(--rotate));
+  transition:
+    opacity 650ms ease,
+    filter 650ms ease,
+    transform 650ms ease;
+}
+
+.carousel-slide::before,
+.carousel-slide::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.carousel-slide::before {
+  z-index: 0;
+  inset: -14px;
+  border-radius: 14px;
+  opacity: 0;
+  background: rgba(242, 242, 242, 0.64);
+  filter: blur(22px);
+  transition: opacity 650ms ease;
 }
 
 .carousel-slide::after {
-  position: absolute;
+  z-index: 2;
   inset: 0;
-  content: "";
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0.64));
 }
 
 .carousel-slide.is-active {
+  z-index: 6;
+  --offset: 0px;
+  --rotate: 0deg;
+  --scale: 1;
   opacity: 1;
+  border: 1px solid rgba(242, 242, 242, 0.68);
+  filter: brightness(1) saturate(1);
+  pointer-events: auto;
+  box-shadow:
+    0 0 32px rgba(242, 242, 242, 0.5),
+    0 28px 70px rgba(0, 0, 0, 0.62);
+}
+
+.carousel-slide.is-active::before {
+  opacity: 0.76;
+}
+
+.carousel-slide.is-prev {
+  z-index: 4;
+  --offset: -330px;
+  --rotate: 8deg;
+  --scale: 0.78;
+  opacity: 0.66;
+  pointer-events: auto;
+}
+
+.carousel-slide.is-next {
+  z-index: 4;
+  --offset: 330px;
+  --rotate: -8deg;
+  --scale: 0.78;
+  opacity: 0.66;
+  pointer-events: auto;
+}
+
+.carousel-slide.is-prev-far {
+  z-index: 3;
+  --offset: -520px;
+  --rotate: 10deg;
+  --scale: 0.58;
+  opacity: 0.34;
+}
+
+.carousel-slide.is-next-far {
+  z-index: 3;
+  --offset: 520px;
+  --rotate: -10deg;
+  --scale: 0.58;
+  opacity: 0.34;
+}
+
+.carousel-slide.is-hidden-left {
+  z-index: 2;
+  --offset: -660px;
+  --rotate: 12deg;
+  --scale: 0.46;
+  opacity: 0.16;
+}
+
+.carousel-slide.is-hidden-right {
+  z-index: 2;
+  --offset: 660px;
+  --rotate: -12deg;
+  --scale: 0.46;
+  opacity: 0.16;
 }
 
 .carousel-slide img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   display: block;
+  border-radius: inherit;
   object-fit: cover;
 }
 
 .hero-content {
-  position: relative;
-  z-index: 2;
-  width: min(1120px, calc(100% - 120px));
-  min-height: inherit;
-  margin: 0 auto;
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  bottom: 110px;
+  width: min(620px, calc(62vw - 48px));
+  margin: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 80px 0;
+  padding: 0;
   text-align: left;
+  pointer-events: none;
+  transform: translateX(-50%);
 }
 
 .hero h1 {
@@ -198,7 +304,7 @@ a {
 
 .carousel-control {
   position: absolute;
-  z-index: 3;
+  z-index: 9;
   top: 50%;
   width: 44px;
   height: 44px;
@@ -215,18 +321,18 @@ a {
 }
 
 .carousel-control-prev {
-  left: 18px;
+  left: max(18px, calc(50% - 650px));
 }
 
 .carousel-control-next {
-  right: 18px;
+  right: max(18px, calc(50% - 650px));
 }
 
 .carousel-dots {
   position: absolute;
-  z-index: 3;
+  z-index: 9;
   left: 50%;
-  bottom: 24px;
+  bottom: 58px;
   display: flex;
   gap: 10px;
   transform: translateX(-50%);
@@ -359,18 +465,63 @@ a {
   }
 
   .hero {
-    padding: 32px 16px;
+    padding: 48px 12px 76px;
   }
 
   .carousel-wrapper,
   .carousel {
-    min-height: 560px;
+    min-height: 540px;
+  }
+
+  .carousel-slide {
+    width: min(78vw, 420px);
+    height: 340px;
+  }
+
+  .carousel-slide.is-prev {
+    --offset: -160px;
+    --scale: 0.72;
+  }
+
+  .carousel-slide.is-next {
+    --offset: 160px;
+    --scale: 0.72;
+  }
+
+  .carousel-slide.is-prev-far {
+    --offset: -260px;
+    --scale: 0.54;
+  }
+
+  .carousel-slide.is-next-far {
+    --offset: 260px;
+    --scale: 0.54;
+  }
+
+  .carousel-slide.is-hidden-left {
+    --offset: -340px;
+  }
+
+  .carousel-slide.is-hidden-right {
+    --offset: 340px;
   }
 
   .hero-content {
-    width: min(100% - 48px, 640px);
-    padding: 96px 0 80px;
-    text-align: center;
+    bottom: 100px;
+    width: min(72vw, 360px);
+    text-align: left;
+  }
+
+  .carousel-control-prev {
+    left: 10px;
+  }
+
+  .carousel-control-next {
+    right: 10px;
+  }
+
+  .carousel-dots {
+    bottom: 44px;
   }
 
   .secondHero-content {
