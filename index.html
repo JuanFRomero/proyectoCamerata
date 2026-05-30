@@ -4,10 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Proyecto Camerata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Story+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=search" />
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header encabezado-sitio" data-header-desplazado="true">
     <nav class="nav">
       <a class="logo" href="#">
         <img src="img/logo.jpg" alt="Proyecto Camerata">
@@ -22,14 +26,16 @@
         <li><a href="#voluntarios">Voluntarios</a></li>
         <li>
           <button class="nav-search" type="button" aria-label="Buscar">
-            <span class="search-icon" aria-hidden="true"></span>
+<span class="material-symbols-outlined">
+search
+</span>
           </button>
         </li>
       </ul>
     </nav>
   </header>
 
-  <main>
+
     <section id="inicio" class="hero" aria-label="Carrusel principal">
       <div class="carousel-wrapper">
         <div class="carousel" data-carousel>
@@ -38,10 +44,10 @@
               <img src="img/SINFONICA-CIUDAD-DE-ZARAGOZA-23.jpg" alt="Orquesta sinfonica sobre el escenario">
             </article>
             <article class="carousel-slide">
-              <img src="img/401x500.webp" alt="Musico de camerata">
+              <img src="img/primerSection1.jpg" alt="Musico de camerata">
             </article>
             <article class="carousel-slide">
-              <img src="img/Piano-no-Mori-03.jpg" alt="Piano en una escena musical">
+              <img src="img/primerSection2.jpg" alt="Piano en una escena musical">
             </article>
             <article class="carousel-slide">
               <img src="img/orquesta.jpg" alt="Orquesta interpretando musica clasica">
@@ -50,7 +56,7 @@
               <img src="img/instrumentos-orquesta-sinfonica.jpg" alt="Instrumentos de una orquesta sinfonica">
             </article>
             <article class="carousel-slide">
-              <img src="img/images.jpeg" alt="Concierto de musica clasica">
+              <img src="img/primerSection1.jpg" alt="Concierto de musica clasica">
             </article>
             <article class="carousel-slide">
               <img src="img/afial-audio-technica-orquesta-sinfonica-sevilla.jpg" alt="Orquesta sinfonica de Sevilla">
@@ -68,16 +74,6 @@
           <button class="carousel-control carousel-control-next" type="button" data-carousel-next aria-label="Imagen siguiente">
             &#10095;
           </button>
-
-          <div class="carousel-dots" aria-label="Seleccionar imagen">
-            <button class="carousel-dot is-active" type="button" data-carousel-dot aria-label="Imagen 1"></button>
-            <button class="carousel-dot" type="button" data-carousel-dot aria-label="Imagen 2"></button>
-            <button class="carousel-dot" type="button" data-carousel-dot aria-label="Imagen 3"></button>
-            <button class="carousel-dot" type="button" data-carousel-dot aria-label="Imagen 4"></button>
-            <button class="carousel-dot" type="button" data-carousel-dot aria-label="Imagen 5"></button>
-            <button class="carousel-dot" type="button" data-carousel-dot aria-label="Imagen 6"></button>
-            <button class="carousel-dot" type="button" data-carousel-dot aria-label="Imagen 7"></button>
-          </div>
         </div>
       </div>
     </section>
@@ -104,27 +100,20 @@
       </div>
     </section>
 
-    <section id="servicios" class="section">
-      <h2>Secciones listas para crecer</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>HTML</h3>
-          <p>Contenido principal en un archivo claro y organizado.</p>
-        </article>
-        <article class="card">
-          <h3>CSS</h3>
-          <p>Estilos separados dentro de la carpeta <strong>css</strong>.</p>
-        </article>
-        <article class="card">
-          <h3>JavaScript</h3>
-          <p>Comportamiento separado dentro de la carpeta <strong>js</strong>.</p>
-        </article>
-      </div>
-    </section>
-  </main>
 
   <footer id="contacto" class="site-footer">
-    <p>&copy; 2026 Proyecto Camerata. Todos los derechos reservados.</p>
+    <div class="col-md-6">
+      <p>&copy; Camerata Internacional de Barcelona CIB</p>
+      <p>+34 634667984 Jesús Alcívar</p>
+      <p>+34 602300108 Pamela Muñoz</p>
+    </div>
+
+    <div class="col-md-6">
+      <p>camerataintbcn@gmail.com</p>
+      <p>Instagram: @camerataintbcn</p>
+      <p>Barcelona, Cataluña, España</p>
+    </div>
+
   </footer>
 
   <script src="js/main.js"></script>
